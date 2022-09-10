@@ -83,7 +83,7 @@ With the configuration file created, you are finally ready to use TeamFiltration
 
 ### TeamFiltration basics
 
-You will always need to provide an `--outpath` for all modules, this path is where the database will be created and where any information generated from the modules will be stored. This must be a folder path, NOT AN FILE, if you specify a  folder path that does not exist, it will be created for you. 
+You will always need to provide an `--outpath` for all modules, this path is where the database will be created and where any information generated from the modules will be stored. This must be a folder path, NOT AN FILE, if you specify a  folder path that does not exist, it will be created for you.   `--outpath` acts as a localised workspace / project folder.
 
 For all of the modules, except exfiltration (`--exfil`), you will need to provide your JSON configuration file using `--config`.
 The help menu can always be accessed using `--help`. Below is a typical attack flow intended to give you a practical feel on how TeamFiltration might be used.
@@ -93,14 +93,12 @@ The help menu can always be accessed using `--help`. Below is a typical attack f
 Start the external by performing recon using Dehashed, Linkedin, Hunter.io, Google Dorks etc.
 When you figured out what the email syntax for the company is, you are ready to enumerate and validate emails that exists within the target o365 tenant
 
-The --outpath is needed for all modules within TeamFiltration, and acts as a localised workspace / project folder for all information related to this attack/client to be stored
-
-Start the enum with the following command, where --domain is your target client domain name
+Start the enum with the following command, where `--domain` is your target client domain name
 ```
  TeamFiltration.exe --outpath C:\Clients\2021\Example\TFOutput --config myConfig.json --enum --validate-teams --domain legitcorp.net
 ```
 
-Choose the enumerated email syntax. This will pull different emails and syntaxes from the statistically likely usernames repo. Once you select a syntax, TeamFiltration will use its private, passive and unsaturated Teams method to validate them (hence the --validate-teams argument)
+TeamFiltration will prompt you to choose the enumerated email syntax. This will pull different emails and syntaxes from the statistically likely usernames repo. Once you select a syntax, TeamFiltration will use its passive and unsaturated Teams method to validate them (hence the `--validate-teams` argument)
 
 ```
 [♥] TeamFiltration V0.3.2.6, created by @Flangvik
@@ -120,8 +118,8 @@ Choose the enumerated email syntax. This will pull different emails and syntaxes
 [?] Select an email format #> 1
 ```
 
-If you would like to supply your own email list to validate, simply use the --usernames argument.
-Validated emails get stored automatically in the TeamFiltration.db file located in the --outpath folder. This way, there is no need to supply data manually through each module.
+If you would like to supply your own email list to validate, simply use the `--usernames` argument.
+Validated emails get stored automatically in the TeamFiltration.db file located in the `--outpath` folder. This way, there is no need to supply data manually through each module.
 
 ```
 [ENUM] 24.05.2021 12:31:05 EST Filtering out previusly attempted accounts
@@ -140,9 +138,8 @@ Next up we will spray the validated emails with the following command
  TeamFiltration.exe --outpath C:\Clients\2021\Example\TFOutput --config myConfig.json --spray --sleep-min 120 --sleep-max 200 
 ```
 
-When no passwords list is provided, TeamFiltration will generate its own based on the Month, Season, and year!
-If you would like to supply your own passwordlist, simply use the --passwords argument.
-
+When no passwords list is provided, TeamFiltration will generate its own based on the Month, Season, and year! You can also choose to generate either of them specifally using `--seasons-only`, `--months-only` or `--common-only`.
+If you would like to supply your own passwordlist, simply use the `--passwords` argument.
 ```
 [♥] TeamFiltration V0.3.2.6, created by @Flangvik
 [+] Args parsed --outpath F:\Clients\Example\TFOutput --config myConfig.json --spray --sleep-min 120 --sleep-max 200 
@@ -161,13 +158,13 @@ If you would like to supply your own passwordlist, simply use the --passwords ar
 [SPRAY] 24.05.2021 12:34:01 EST Sleeping 78 before next spray
 ```
 
-With a set of valid credentials found, we can move into the exfil module. The valid credentials and account information is stored in the teamfiltration database, so you do not need to provide them when using the --exfil module.
+With a set of valid credentials found, we can move into the exfil module. The valid credentials and account information is stored in the teamfiltration database, so you do not need to provide them when using the `--exfil` module.
 
 ```
  TeamFiltration.exe --outpath C:\Clients\2021\Example\TFOutput --config myConfig.json --exfil --aad
 ```
 
-This will attempt to bypass any MFA, and if successful, exfiltrate information from resources accessible within o365. The --aad or Azure Active Directory plugin will attempt to exfiltrate all users, groups, and domains from the o365 tenant. All new users will automatically be added to the database as valid users. 
+This will attempt to bypass any MFA, and if successful, exfiltrate information from resources accessible within o365. The `--aad` or Azure Active Directory plugin will attempt to exfiltrate all users, groups, and domains from the o365 tenant. All new users will automatically be added to the database as valid users. 
 
 ```
 [♥] TeamFiltration V0.3.2.6, created by @Flangvik
