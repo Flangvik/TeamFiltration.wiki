@@ -196,3 +196,11 @@ You can also exfiltrate Emails + Attachments, OneDrive files, Teams Chat Logs + 
                --owa-limit     Set the max amount of emails to exfiltrate, default is 2k.
          --tokens              Exfiltrate JSON formated JTW-tokens for SSO resources (MsGraph,AdGraph, Outlook, SharePoint, OneDrive, Teams)
 ```
+### FAQ
+
+- You cannot run multiple instances of TeamFiltration with the same --outpath, this will cause a LiteDB file write collision!
+- --outpath is mandatory and needs to be supplied for each module
+- --outpath is client specific across all modules
+- --outpath IS A FOLDER PATH, not a file.
+- Question or bug? Hit me up on Twitter or create an issue
+- In order to use the --validate-teams enumeration method you need to provide a sacrificial Office 365 user account. This account cannot have MFA enforced and must be joined in AAD with an valid Basic license. (sacrificialO365Username and sacrificialO365Password in the config file)
