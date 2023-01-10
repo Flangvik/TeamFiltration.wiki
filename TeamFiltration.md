@@ -41,7 +41,8 @@ Below is an example TeamFiltration config file, replace the msolFireProxEndpoint
     "sacrificialO365Passwords": "TheChooenOne123!",
     "dehashedApiKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", 
     "dehashedEmail" : "bruce.wayne@batcave.com",
-    "proxyEndpoint": "http://127.0.0.1:8080"
+    "proxyEndpoint": "http://127.0.0.1:8080",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; WebView/3.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.140 Safari/537.36 Edge/18.17763"
   }
   ```
 
@@ -67,16 +68,19 @@ Below is an example TeamFiltration config file, replace the msolFireProxEndpoint
  The username / email for the sacrificial Office365 account used for perfoming enumeration using the Teams API method. (Optional, but cannot have MFA / Conditional access enabled, dohh)
 
   `sacrificialO365Passwords`
- The password for the sacrificial Office365 account used for perfoming enumeration using the Teams API method. (Optional).
+   The password for the sacrificial Office365 account used for perfoming enumeration using the Teams API method. (Optional).
 
   `dehashedApiKey`
-  Your Dehashed API key for auth (Optional).
+   Your Dehashed API key for auth (Optional).
 
   `dehashedEmail`
    Your Dehashed Account Email key for auth (Optional).
 
   `proxyEndpoint`
-  HTTP endpoint used for inspecting traffic / debugging purposes, eg Burp,MitMProxy etc.
+   HTTP endpoint used for inspecting traffic / debugging purposes, eg Burp,MitMProxy etc.
+
+  `userAgent`
+   UserAgent is to be used for all HTTP requests made by TeamFiltration
 
 With the configuration file created, you are finally ready to use TeamFiltration. 
 
