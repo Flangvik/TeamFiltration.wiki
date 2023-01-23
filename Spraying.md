@@ -38,7 +38,7 @@ By default, TeamFiltration's will pull and target the validated emails from the 
 [FIREPROX] 23.01.2023 06:55:32 EST Deleted endpoint https://XXXXXXXXXX.execute-api.eu-central-1.amazonaws.com/fireprox/
 ```
 
-When a valid set of credentials is found, TeamFiltration will store it's access token in the database, upon successful login. ** The account will also be excluded from all future spraying attempts.**
+When a valid set of credentials is found, TeamFiltration will store it's access token in the database, upon successful login. ** The account will also be excluded from all future spraying attempts **
 
 ```
 
