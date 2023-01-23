@@ -159,4 +159,13 @@ Export an summary of your password spraying attempts in the csv format into file
 ```
 [?] CMD #> export summary csv DemoClient_SprayingSummary.csv
 ```
-### Fireprox
+## Fireprox
+If TeamFiltration was unable to remove a created FireProx instance automatically (say software crash or forced stop). The database `fireprox` command can be used to show FireProx endpoints.
+```
+[?] CMD #> show fireprox
++----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
+| Id | DateTime            | FireProxURL                                                         | RestApiId  | Active | Deleted | URL                                | Region       |
++----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
+|  1 | 23.01.2023 12:55:00 | https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/ | XXXXXXXXXX| True   | False   | https://teams.microsoft.com/api/mt | ca-central-1 |
++----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
+```
