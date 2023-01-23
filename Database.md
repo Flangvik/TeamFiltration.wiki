@@ -32,13 +32,14 @@ The TeamFiltration database can be accessed interactively using the `--database`
  └╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╬╜
    ╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜╜
 
-[♥] TeamFiltration V0.3.3.8 PUBLIC, created by @Flangvik @TrustedSec
+[♥] TeamFiltration VX.X.X PUBLIC, created by @Flangvik @TrustedSec
 [+] Args parsed --outpath DemoClient --config config.json --database
 [+] Attempting to load database file DemoClient\TeamFiltration.db
 [+] Available commands:
 
     show <emails|creds|attempts|summary>
     export <emails|creds|attempts|summary> <csv|json> <path>
+    delete <*|fireprox-id> <fireprox-region>
     exit
 
 [?] CMD #> 
@@ -158,3 +159,4 @@ Export an summary of your password spraying attempts in the csv format into file
 ```
 [?] CMD #> export summary csv DemoClient_SprayingSummary.csv
 ```
+### Fireprox
