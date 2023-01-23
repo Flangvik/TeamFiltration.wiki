@@ -21,7 +21,7 @@ TeamFiltration's spray module provides password spraying capabilities for Micros
          --force               Force the spraying to proceed even if there is less the <sleep> time since the last attempt
 ```
 
-By default, TeamFiltration's will pull and target the validated emails from the local database for password spraying. If not password list is provided using the `--passwords` argument, a series of commonly used passwords based on the Month, Season, and year will be automagically generated. You can also choose to generate either of them specifally using --seasons-only, --months-only or --common-only.
+By default, TeamFiltration's will pull and target the validated emails from the local database for password spraying. If not password list is provided using the `--passwords` argument, a series of commonly used passwords based on the Month, Season, and year will be automagically generated. You can also choose to generate either of them specifally using `--seasons-only`, `--months-only` or `--common-only`.
 
 ```
 [♥] TeamFiltration VX.X.X PUBLIC, created by @Flangvik at @TrustedSec
