@@ -169,3 +169,9 @@ If TeamFiltration was unable to remove a created FireProx instance automatically
 |  1 | 23.01.2023 12:55:00 | https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/ | XXXXXXXXXX| True   | False   | https://teams.microsoft.com/api/mt | ca-central-1 |
 +----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
 ```
+
+As well delete FireProx instances given their RestApiId and region
+```
+[?] CMD #> delete XXXXXXXXXXca-central-1
+[FIREPROX] 23.01.2023 14:25:04 EST Deleted endpoint https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/
+```
