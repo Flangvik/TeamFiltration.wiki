@@ -16,6 +16,8 @@ This also creates a typical usage flow, much in line with how password spraying 
 
 In order to use the enumeration and spraying module within TeamFiltration , you will need to provide a json config file. **The exfiltration module can be used standalone without said config file**. This configuration file contains information such as PushoverAPI keys, Dehashed API keys, AWS API keys and much more. TeamFiltration heavily uses [FireProx](https://github.com/ustayready/fireprox) in order to slow Azure Smart Lockout down, a method first publicly showcased by the awesome people over at Black Hills Information Security
 
+If you hate reading, check out my YouTube series on how to get started as well: [Attacking O365 with TeamFiltration Part 1 - Getting started](https://youtu.be/J8ohuanP2gA)
+
 ### Creating your JSON config file
 
 Definitions for each of the JSON properties can be found further down, **all JSON properties must be present in the config**, but not all require actual values. 
