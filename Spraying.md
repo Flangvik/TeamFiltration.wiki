@@ -1,4 +1,4 @@
-TeamFiltration's spray module provides password spraying capabilities for Microsoft O365 tenants (both non-gov and gov). ADFS is currently not supported.
+TeamFiltration's spray module provides password spraying capabilities for Microsoft O365 tenants (both non-gov and gov), as well as ADFS.
 
 ```
    --spray       Load the spraying module
@@ -21,7 +21,7 @@ TeamFiltration's spray module provides password spraying capabilities for Micros
          --force               Force the spraying to proceed even if there is less the <sleep> time since the last attempt
 ```
 
-By default, TeamFiltration's will pull and target the validated emails from the local database for password spraying. If no password list is provided using the `--passwords` argument, a series of commonly used passwords based on the Month, Season, and year will be automagically generated. You can also choose to generate either of them specifally using `--seasons-only`, `--months-only` or `--common-only`.
+By default, TeamFiltration will pull and target the validated emails from the local database for password spraying. If no password list is provided using the `--passwords` argument, a series of commonly used passwords based on the Month, Season, and year will be automagically generated. You can also choose to generate either of them specifally using `--seasons-only`, `--months-only` or `--common-only`.
 
 ```
 [♥] TeamFiltration VX.X.X PUBLIC, created by @Flangvik at @TrustedSec
@@ -45,5 +45,9 @@ When a valid set of credentials is found, TeamFiltration will store it's access 
 ```
 This access token, together with the accompanying refresh token, is used when performing the exfiltration of data through the exfiltration module. This allows TeamFiltration to avoid creating unnecessary interactive login when moving into the post-exploitation phase.
 
-If a valid set of credentials is found, but the login attempt was blocked due to MFA or other restrictions enforced by conditional access. TeamFiltration will store the valid credentials in the database and attempt to bypass the restriction through conditional access enumeration when using the exfiltration module
+## Conditional Access
+If a valid set of credentials is found, but the login attempt was blocked due to MFA or other restrictions enforced by conditional access. TeamFiltration will store the valid credentials in the database, and when targeted in the exfiltration module, identify a gap in the policies(s) by brute-forcing a series of login combinations with unique combinations on Resources URI, ClientId, and Device.
 
+```
+Example
+```
