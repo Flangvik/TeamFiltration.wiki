@@ -33,7 +33,8 @@ Definitions for each of the JSON properties can be found further down, **all JSO
     "proxyEndpoint": "http://127.0.0.1:8080",
     "AWSAccessKey": "",
     "AWSSecretKey": "",
-    "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Teams/1.3.00.30866 Chrome/80.0.3987.165 Electron/8.5.1 Safari/537.36"
+    "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Teams/1.3.00.30866 Chrome/80.0.3987.165 Electron/8.5.1 Safari/537.36",
+    "AwsRegions":["us-east-1","us-west-1","us-west-2"]
   }
   ```
 
@@ -67,8 +68,11 @@ Definitions for each of the JSON properties can be found further down, **all JSO
   `userAgent`
    UserAgent is to be used for all HTTP requests made by TeamFiltration
 
+  `AwsRegions`
+   The array of AWS regions to generate FireProx instances in
+
 See the following [AWS Documentation](https://docs.aws.amazon.com/powershell/latest/userguide/pstools-appendix-sign-up.html) on how to create a set of AWS Access Keys for your account.
-In order to use the `--validate-teams` enumeration method you need to provide a sacrificial Office 365 user account in the JSON config. T**his account cannot have MFA enforced and must be joined in AAD with an valid `Microsoft 365 Business Basic` license**.
+In order to use the `--validate-teams` enumeration method you need to provide a sacrificial Office 365 user account in the JSON config. **This account cannot have MFA enforced and must be joined in AAD with an valid `Microsoft 365 Business Basic` license**.
 With the configuration file created, you are finally ready to use TeamFiltration. 
 
 ### TeamFiltration basics
