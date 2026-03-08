@@ -14,7 +14,6 @@ TeamFiltration's spray module provides password spraying capabilities for Micros
          --exclude             Path to a list of emails to exclude from spraying
          --shuffle-passwords   Shuffle the password list before spraying
          --shuffle-users       Shuffle the target user list before spraying
-         --shuffle-regions     Shuffle FireProx regions when spraying (if AWS credentials are configured)
          --auto-exfil          Automatically start the exfil module if a valid login is found
 
          --sleep-min           Minimum minutes to sleep between each full rotation of spraying default=60
@@ -54,10 +53,10 @@ TeamFiltration.exe --outpath C:\Clients\Example\TFOutput --config myConfig.json 
 ```
 
 ## Shuffle Options
-To reduce detection patterns, the order of users, passwords, and (if AWS is configured) proxy regions can be randomised:
+To reduce detection patterns, the order of users and passwords can be randomised:
 
 ```
-TeamFiltration.exe --outpath C:\Clients\Example\TFOutput --config myConfig.json --spray --shuffle-users --shuffle-passwords --shuffle-regions
+TeamFiltration.exe --outpath C:\Clients\Example\TFOutput --config myConfig.json --spray --shuffle-users --shuffle-passwords
 ```
 
 ## Combo List

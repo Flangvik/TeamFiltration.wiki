@@ -37,9 +37,8 @@ The TeamFiltration database can be accessed interactively using the `--database`
 [+] Attempting to load database file DemoClient\TeamFiltration.db
 [+] Available commands:
 
-    show <emails|creds|attempts|summary|fireprox>
+    show <emails|creds|attempts|summary>
     export <emails|creds|attempts|summary> <csv|json> <path>
-    delete <*|fireprox-id> <fireprox-region>
     exit
 
 [?] CMD #>
@@ -150,17 +149,3 @@ Export spraying summary to CSV:
 [?] CMD #> export summary csv DemoClient_SprayingSummary.csv
 ```
 
-## FireProx Endpoints
-
-If AWS credentials are configured, TeamFiltration can display any FireProx endpoints that were recorded in the database:
-
-```
-[?] CMD #> show fireprox
-+----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
-| Id | DateTime            | FireProxURL                                                         | RestApiId  | Active | Deleted | URL                                | Region       |
-+----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
-|  1 | 23.01.2023 12:55:00 | https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/ | XXXXXXXXXX | True   | False   | https://teams.microsoft.com/api/mt | ca-central-1 |
-+----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
-```
-
-> **Note:** The `delete` command is no longer supported. FireProx endpoint management (creation and deletion) must be done manually via the AWS Console or CLI.

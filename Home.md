@@ -31,10 +31,7 @@ Definitions for each of the JSON properties can be found further down. **All JSO
     "sacrificialO365Username": "sacrificial@domain.org",
     "sacrificialO365Passwords": "MySacrificialPassword123!",
     "proxyEndpoint": "http://127.0.0.1:8080",
-    "AWSAccessKey": "",
-    "AWSSecretKey": "",
-    "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
-    "AwsRegions": ["us-east-1", "us-west-1", "us-west-2"]
+    "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"
 }
 ```
 
@@ -59,17 +56,8 @@ The password for the sacrificial Office 365 account used for performing enumerat
 `proxyEndpoint`
 HTTP endpoint used for inspecting traffic / debugging purposes, e.g. Burp Suite, mitmproxy. Traffic is only routed through this proxy when `--debug` is passed.
 
-`AWSAccessKey`
-Your AWS API Access Key. Used for legacy FireProx IP-rotation support (Optional).
-
-`AWSSecretKey`
-Your AWS API Secret Key. Used for legacy FireProx IP-rotation support (Optional).
-
 `UserAgent`
 The User-Agent string to use for all HTTP requests made by TeamFiltration. Defaults to a current Edge browser string if not set.
-
-`AwsRegions`
-Array of AWS regions to generate FireProx instances in. Used for legacy FireProx support (Optional).
 
 In order to use the `--validate-teams` enumeration method you need to provide a sacrificial Office 365 user account in the JSON config. **This account cannot have MFA enforced and must be joined in Entra ID with a valid `Microsoft 365 Business Basic` license**.
 
