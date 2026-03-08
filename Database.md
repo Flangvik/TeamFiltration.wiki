@@ -1,6 +1,6 @@
 The TeamFiltration database keeps track of information such as valid user accounts, previously attempted username and password combinations, valid username and password combinations, retrieved access tokens, and much more. This information is kept not only for later access and an easier reporting process, but also to avoid account lockouts and unnecessary login attempts.
 
-The TeamFiltration database can be accessed interactively using the `--database` argument
+The TeamFiltration database can be accessed interactively using the `--database` argument:
 
 ```
 .\TeamFiltration.exe --outpath DemoClient --config config.json --database
@@ -37,19 +37,20 @@ The TeamFiltration database can be accessed interactively using the `--database`
 [+] Attempting to load database file DemoClient\TeamFiltration.db
 [+] Available commands:
 
-    show <emails|creds|attempts|summary>
+    show <emails|creds|attempts|summary|fireprox>
     export <emails|creds|attempts|summary> <csv|json> <path>
     delete <*|fireprox-id> <fireprox-region>
     exit
 
-[?] CMD #> 
+[?] CMD #>
 ```
 
 Once inside the interactive menu, you can `show` or `export` information from the database.
-`show` will print out a shorter version of the information to the screen, and `export` will save a full copy of the information to disk
-## Valid Credentials 
+`show` prints a formatted table to the screen. `export` saves a full copy to disk in CSV or JSON format.
 
-Show (print out) valid credentials found so far from password spraying
+## Valid Credentials
+
+Show valid credentials found so far from password spraying:
 
 ```
 [?] CMD #> show creds
@@ -64,9 +65,9 @@ Show (print out) valid credentials found so far from password spraying
 +-------+-----------------------+--------------+-------+-------------------+-----------------------------------+-------------+
 | 70489 | 8/28/2022 2:04:41 PM  | False        | True  | True              | ahmed.mohamed@legitcorp.net       | Autumn2022! |
 +-------+-----------------------+--------------+-------+-------------------+-----------------------------------+-------------+
-````
+```
 
-Export valid credentials found so far from password spraying in the csv format into file DemoClient_ValidCredentials.csv
+Export valid credentials to CSV:
 
 ```
 [?] CMD #> export creds csv DemoClient_ValidCredentials.csv
@@ -74,7 +75,8 @@ Export valid credentials found so far from password spraying in the csv format i
 
 ## Valid Emails
 
-Show (print out) valid credentials found so far from password spraying
+Show all validated email addresses found during enumeration:
+
 ```
 [?] CMD #> show emails
 +--------------------------------------+--------------------------------------------+--------------------------------------+
@@ -88,21 +90,18 @@ Show (print out) valid credentials found so far from password spraying
 +--------------------------------------+--------------------------------------------+--------------------------------------+
 | 002ad941-93bc-df0f-bcc3-874c17d96a5c | justin.williams@legitcorp.net              | 040cacb1-99eb-4261-9f54-6fcec4b26497 |
 +--------------------------------------+--------------------------------------------+--------------------------------------+
-| 002d018a-1580-08c2-cac7-b1cbd248b967 | justin.johnson@legitcorp.net               | dbccb9c8-bd31-4861-b6fe-e5b774030fdf |
-+--------------------------------------+--------------------------------------------+--------------------------------------+
-
-````
-
-Export valid emails found in the csv format into file DemoClient_ValidEmails.csv
-
-```
-[?] CMD #> export creds csv DemoClient_ValidEmails.csv
 ```
 
+Export valid emails to CSV:
+
+```
+[?] CMD #> export emails csv DemoClient_ValidEmails.csv
+```
 
 ## Login Attempts
 
-Show (print out) all login attempts (attempted usernames and passwords) so far from password spraying
+Show all login attempts (all attempted username/password combinations) from spraying:
+
 ```
 [?] CMD #> show attempts
 +--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
@@ -114,24 +113,18 @@ Show (print out) all login attempts (attempted usernames and passwords) so far f
 +--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
 |      3 | 8/23/2022 11:20:23 AM | False        | False | False             | ashley.williams@legitcorp.net              | Welcome@2022!  |
 +--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
-|      4 | 8/23/2022 11:20:23 AM | False        | False | False             | sanjay.kumar@legitcorp.net                 | Welcome@2022!  |
-+--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
-|      5 | 8/23/2022 11:20:24 AM | False        | False | False             | scott.miller@legitcorp.net                 | Welcome@2022!  |
-+--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
-|      6 | 8/23/2022 11:20:24 AM | False        | False | False             | michael.moore@legitcorp.net                | Welcome@2022!  |
-+--------+-----------------------+--------------+-------+-------------------+--------------------------------------------+----------------+
+```
 
-````
-
-Export all login attempts (attempted usernames and passwords) so far from password spraying in the csv format into file DemoClient_AllAttempts.csv
+Export all login attempts to CSV:
 
 ```
-[?] CMD #> export creds csv DemoClient_AllAttempts.csv
+[?] CMD #> export attempts csv DemoClient_AllAttempts.csv
 ```
 
 ## Spraying Summary
 
-Show (print out) an summary of your password spraying attempts
+Show a summary of password spraying rounds:
+
 ```
 [?] CMD #> show summary
 +-----------------------+-----------------------+----------------+-------------+------------+
@@ -149,29 +142,25 @@ Show (print out) an summary of your password spraying attempts
 +-----------------------+-----------------------+----------------+-------------+------------+
 | 8/24/2022 1:02:30 AM  | 8/24/2022 1:37:29 AM  | Autumn2022!    |           2 |       3742 |
 +-----------------------+-----------------------+----------------+-------------+------------+
-| 9/1/2022 10:04:36 AM  | 9/1/2022 10:20:09 AM  | April2022      |           0 |       3710 |
-+-----------------------+-----------------------+----------------+-------------+------------+
+```
 
-````
-
-Export an summary of your password spraying attempts in the csv format into file DemoClient_SprayingSummary.csv
+Export spraying summary to CSV:
 
 ```
 [?] CMD #> export summary csv DemoClient_SprayingSummary.csv
 ```
-## Fireprox
-If TeamFiltration was unable to remove a created FireProx instance automatically (say software crash or forced stop). The database `fireprox` command can be used to show FireProx endpoints.
+
+## FireProx Endpoints
+
+If AWS credentials are configured, TeamFiltration can display any FireProx endpoints that were recorded in the database:
+
 ```
 [?] CMD #> show fireprox
 +----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
 | Id | DateTime            | FireProxURL                                                         | RestApiId  | Active | Deleted | URL                                | Region       |
 +----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
-|  1 | 23.01.2023 12:55:00 | https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/ | XXXXXXXXXX| True   | False   | https://teams.microsoft.com/api/mt | ca-central-1 |
+|  1 | 23.01.2023 12:55:00 | https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/ | XXXXXXXXXX | True   | False   | https://teams.microsoft.com/api/mt | ca-central-1 |
 +----+---------------------+---------------------------------------------------------------------+------------+--------+---------+------------------------------------+--------------+
 ```
 
-As well delete FireProx instances given their RestApiId and region
-```
-[?] CMD #> delete XXXXXXXXXXca-central-1
-[FIREPROX] 23.01.2023 14:25:04 EST Deleted endpoint https://XXXXXXXXXX.execute-api.ca-central-1.amazonaws.com/fireprox/
-```
+> **Note:** The `delete` command is no longer supported. FireProx endpoint management (creation and deletion) must be done manually via the AWS Console or CLI.
